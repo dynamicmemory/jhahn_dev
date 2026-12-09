@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main class="layout">
+
+    <section class="content-area about-center-container">
+
+        <div class="main-container" id="about-container">
+            <div class="float", id="about-center-container">
+
+                <p id="about-h1">
+                    {{ settings.get('about_title', '') }}
+                </p>
+
+                {% for i in range(1, 6) %}
+                    <p id="about-p{{ i }}">
+                        {{ settings.get('about_p' ~ i, '') }}
+                    </p>
+                {% endfor %}
+            </div> 
+        </div> 
+    </section>
+
+    <aside class="sidebar">
+
+        <ul class="project-list">
+            <p>Projects</p>
+
+            {% for project in projects %}
+                <li>
+                    <a href="{{ url_for('main.index') }}?project={{ project['slug'] }}"
+                       class="project-link">
+
+                        {{ project['name'] }}
+
+                        <p class="project-desc">
+                            {{ project['description'] }}
+                        </p> 
+
+                    </a>
+                </li>
+            {% endfor %}
+
+        </ul>
+
+    </aside>
+</main>
+
+{% endblock %}

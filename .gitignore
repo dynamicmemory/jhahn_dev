@@ -1,2 +1,6 @@
 storage/data/*.db
 storage/data/backups/*.db
+
+python_rebuild/.venv
+python_rebuild/app/__pycache__
+python_rebuild/instance/portfolio.db

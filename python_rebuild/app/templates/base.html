@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="icon" href="{{ url_for('static', filename='media/jhahn_dev/logo-trans2.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/root.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+
+    <title>{{ settings.get('header_website_title', 'Portfolio') }}</title>
+</head>
+
+<body>
+    <div class="page-container">
+
+        <header class="header">
+            <h1>
+                <a id="title" href="{{ url_for('main.index') }}">
+                    {{ settings.get('header_website_title', 'Portfolio') }}
+                </a>
+            </h1>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer class="footer">
+            <p>
+                {{ settings.get('footer', '') }} ~ {{ current_year }}. </p>
+            </p>
+            <p>
+                <a id="github" 
+                   href="{{ settings.get('contact_github', '#') }}"
+                   target="_blank"
+                   rel="noopener">
+                    Github 
+                </a>
+                |
+                <a href="mailto:{{ settings.get('contact_email') }}">
+                    Email 
+                </a>
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>
+
