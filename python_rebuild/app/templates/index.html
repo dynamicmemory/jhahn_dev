@@ -4,22 +4,30 @@
 
 <main class="layout">
 
-    <section class="content-area about-center-container">
+    <section class="content-area {{ 'md' if project else 'about-center-container' }}">
 
-        <div class="main-container" id="about-container">
-            <div class="float", id="about-center-container">
+        {% if project %}
+            {{ content | safe }}
+        {% else %}
 
-                <p id="about-h1">
-                    {{ settings.get('about_title', '') }}
-                </p>
+            <div class="main-container" id="about-container">
+                <div class="float", id="about-center-container">
 
-                {% for i in range(1, 6) %}
-                    <p id="about-p{{ i }}">
-                        {{ settings.get('about_p' ~ i, '') }}
+                    <p id="about-h1">
+                        {{ settings.get('about_title', '') }}
                     </p>
-                {% endfor %}
+
+                    <!--TODO: hard coded max projects at 6, make this dynamic-->
+                    {% for i in range(1, 6) %}
+                        <p id="about-p{{ i }}">
+                            {{ settings.get('about_p' ~ i, '') }}
+                        </p>
+                    {% endfor %}
+                </div> 
             </div> 
-        </div> 
+
+        {% endif %}
+
     </section>
 
     <aside class="sidebar">
@@ -27,19 +35,19 @@
         <ul class="project-list">
             <p>Projects</p>
 
-            {% for project in projects %}
-                <li>
-                    <a href="{{ url_for('main.index') }}?project={{ project['slug'] }}"
-                       class="project-link">
+            {% for project_item in projects %}
+            <li>
+                <a href="{{ url_for('main.index') }}?project={{ project_item['slug'] }}"
+                   class="project-link {{ 'active' if project and project['slug'] == project_item['slug'] else '' }}">
 
-                        {{ project['name'] }}
+                    {{ project_item['name'] }}
 
-                        <p class="project-desc">
-                            {{ project['description'] }}
-                        </p> 
+                    <p class="project-desc">
+                        {{ project_item['description'] }}
+                    </p>
 
-                    </a>
-                </li>
+                </a>
+            </li>
             {% endfor %}
 
         </ul>

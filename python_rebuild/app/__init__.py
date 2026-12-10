@@ -1,9 +1,10 @@
 import os
 from flask import Flask
 
+
 def create_app():
     """ Entry point function for the site """
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder="../static")
 
     app.config["SECRET_KEY"] = "development_only_change_me"
     
@@ -14,6 +15,8 @@ def create_app():
     app.teardown_appcontext(close_db)
 
     from app.routes import main 
+    from app.admin import admin
     app.register_blueprint(main)
+    app.register_blueprint(admin)
 
     return app
