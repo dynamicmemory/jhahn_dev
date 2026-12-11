@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h2>{{ "Edit Project" if project else "Create Project" }}</h2> 
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label>Name</label>
+    <input name="name" 
+           value= "{{ project['name'] if project else ''}}" required>
+
+
+    <label>Slug</label>
+    <input name="slug"
+           value= "{{ project['slug'] if project else ''}}" required>
+
+    <label>Section</label>
+    <input name="section"
+           value= "{{ project['section'] if project else ''}}" required>
+
+    <label>Rank</label>
+    <input type="number" 
+           name="rank"
+           value= "{{ project['rank'] if project else ''}}" required>
+
+    <label>Languages</label>
+    <input name="languages"
+           value= "{{ project['languages'] if project else ''}}" required>
+
+    <label>Description</label>
+    <input name="description"
+           value= "{{ project['description'] if project else ''}}" required>
+
+    <label>Content (Markdown)</label>
+    <textarea name="content" 
+              rows="20">{{ project['content'] if project else '' }}
+    </textarea> 
+
+    <label>
+        <input type="checkbox" 
+               name="publish"
+               {% if project and project['publish'] %}checked{% endif %}>
+        Published
+    </label>
+
+    <button type="submit">{{ 'Update Project' if project else 'Create Project' }}</button>
+
+</form>
+{% endblock %}

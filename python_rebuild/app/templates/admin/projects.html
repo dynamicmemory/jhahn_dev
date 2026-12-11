@@ -1,0 +1,41 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h2>Manage Projects</h2>
+
+<a href="{{ url_for('admin.create_project_route') }}">Create Projects</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name </th>
+            <th> Sections </th>
+            <th> Rank </th>
+            <th> Published </th>
+            <th> Actions </th>
+            <tr>
+    </thead>
+
+    <tbody>
+        {% for project in projects %}
+        <tr> 
+            <td>{{ project.name }}</td>
+            <td>{{ project.section}}</td>
+            <td>{{ project.rank}}</td>
+            <td>{{ "Yes" if project.publish else "No" }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_project_route', project_id=project['id']) }}">Edit</a>
+            </td>
+            <td>
+                <form method="POST"
+                      action="{{ url_for('admin.delete_project_route', project_id=project['id']) }}"
+                      onsubmit="return confirm('Delete project: {{ project.name }}?');">
+                    <input type="hidden" name="csrf_token" value="{{csrf_token() }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

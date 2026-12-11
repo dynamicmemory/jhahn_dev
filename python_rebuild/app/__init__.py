@@ -1,5 +1,6 @@
 import os
 from flask import Flask
+from app.services.csrf import generate_csrf_token 
 
 
 def create_app():
@@ -19,4 +20,12 @@ def create_app():
     app.register_blueprint(main)
     app.register_blueprint(admin)
 
+    @app.context_processor 
+    def inject_csrf_token():
+        return {"csrf_token": generate_csrf_token}
+
+
     return app
+
+
+

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin | JHahn.dev</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reset.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+    <div class="admin-container">
+
+        <header class="admin-header">
+            <h1>Jhahn.dev | Admin</h1>
+
+            {% if session.get("user_id") %}
+            <nav>
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.logout_route') }}">Logout</a>
+                <a href="{{ url_for('main.index') }}">View website</a>
+            </nav>
+        {% endif %}
+        </header>
+
+        <main class="admin-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock%}
+
+        </main>
+
+    </div>
+</body>
+</html>

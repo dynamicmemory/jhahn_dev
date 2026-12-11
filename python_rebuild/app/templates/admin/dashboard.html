@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<main class="admin-dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome, {{ session.username }}.</p>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('admin.projects') }}">Manage Projects</a></li>
+            <li><a href="#">Manage Settings</a></li>
+            <li><a href="{{ url_for('admin.logout_route') }}">Logout</a></li>
+        </ul>
+    </nav>
+</main>
+{% endblock %}
+
