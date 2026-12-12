@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h2>Website Settings</h2>
+
+<div class="setting-layout">
+    <aside class="settings-sidebar">
+        <a href="{{ url_for('admin.settings') }}">
+            + New Setting 
+        </a>
+
+    {% for record in records %}
+        <a href="{{ url_for('admin.settings', id=record['id']) }}"
+           class="{% if selected_setting and 
+               selected_setting['id'] == record['id'] %}active{% endif %}">
+            {{ record['key'] }}
+        </a>
+    {% endfor %}
+    </aside>
+
+    <section class="settings-editor">
+
+        <h3>
+            {% if selected_setting %}
+                Edit Setting 
+            {% else %}
+                New Setting 
+            {% endif %}
+        </h3>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% if selected_setting %}
+                <input type="hidden" 
+                       name="setting_id"
+                       value="{{ selected_setting['id'] }}">
+                <input type="hidden" 
+                       name="action"
+                       value="update">
+            {% else %}
+                <input type="hidden"
+                       name="action"
+                       value="create">
+            {% endif %}
+
+            <label for="key">Key<\label>
+            <input type="text" 
+                   id="key" 
+                   name="key"
+                   value="{{ selected_setting['key'] if selected_setting else '' }}"
+                   required>
+
+            <label for="value">Value</label>
+            <textarea id="value" name="value" rows="10">{{ selected_setting['value'] if selected_setting else '' }}</textarea>
+
+            <label for="type">Type</label>
+            <select id="type" name="type">
+                <option value="content"
+                        {% if selected_setting and selected_setting['type'] == 'content' %}selected{% endif %}>
+                Content
+                </option>
+                <option value="settings"
+                        {% if not selected_setting or selected_setting['type'] == 'settings' %}selected{% endif %}>
+                Settings
+                </option>
+            </select>
+
+            <label for="tag">Tag</label>
+            <input type="text" id="tag" name="tag"
+                                        value="{{ selected_setting['tag'] if selected_setting else '' }}"
+                                        required>
+
+            <button type="submit">
+                {% if selected_setting %}Save Changes{% else %}Create Setting{% endif %}
+            </button>
+        </form>
+
+        {% if selected_setting %}
+        <form method="POST"
+              onsubmit="return confirm('Delete this setting?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="setting_id"
+                                 value="{{ selected_setting['id'] }}">
+
+            <button type="submit">Delete Setting</button>
+        </form>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %}

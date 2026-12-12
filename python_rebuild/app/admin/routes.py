@@ -6,6 +6,9 @@ from app.services.decorators import login_required
 from app.services.csrf import validate_csrf_token
 from app.services.projects import (get_all_projects, get_project_by_id, 
                                    create_project, update_project, delete_project)
+from app.services.settings import (get_all_setting_records, get_setting_by_id,
+                                   create_setting, update_setting_by_id, 
+                                   delete_setting)
 
 
 @admin.route("/login", methods=["GET", "POST"])
@@ -106,3 +109,54 @@ def delete_project_route(project_id: int):
     flash("Project deleted.", "success")
     return redirect(url_for("admin.projects"))
 
+
+@admin.route("/settings", methods=["GET", "POST"])
+@login_required
+def settings():
+    if request.method == "POST":
+        validate_csrf_token()
+
+        action = request.form.get("action")
+
+        data = {
+                "key": request.form.get("key", "").strip(),
+                "value": request.form.get("value", ""),
+                "type": request.form.get("type", "settings"), 
+                "tag": request.form.get("tag", "").strip()
+        }
+
+        if not data["key"] or not data["tag"]:
+            flash("Key and tag ar required.", "error")
+            return redirect(url_for("admin.settings"))
+
+        if action == "create":
+            setting_id = create_setting(data)
+            flash("Setting Created.", "success")
+        elif action == "update":
+            setting_id = request.form.get("setting_id", type=int)
+
+            if setting_id is None or not update_setting_by_id(setting_id, data):
+                flash("Setting could not be updated.", "error")
+                return redirect(url_for("admin.settings"))
+            
+            flash("Setting updated.", "success")
+        elif action == "delete":
+            setting_id = request.form.get("setting_id", type=int)
+
+            if setting_id is None or not delete_setting(setting_id):
+                flash("Setting could not be deleted.", "error")
+                return redirect(url_for("admin.settings"))
+            
+            flash("Setting deleted.", "success")
+            return redirect(url_for("admin.settings"))
+        else:
+            flash("Invalid action.", "error")
+            return redirect(url_for("admin.settings"))
+
+    records = get_all_setting_records()
+    selected_id = request.args.get("id", type=int)
+    selected_setting = get_setting_by_id(selected_id) if selected_id else None
+
+    return render_template("admin/settings.html", 
+                           records=records,
+                           selected_setting=selected_setting)

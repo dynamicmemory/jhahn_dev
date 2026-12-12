@@ -1,6 +1,7 @@
 import os
-from flask import Flask
+from flask import Flask, render_template, request, session
 from app.services.csrf import generate_csrf_token 
+from app.services.settings import get_all_settings
 
 
 def create_app():
@@ -24,7 +25,23 @@ def create_app():
     def inject_csrf_token():
         return {"csrf_token": generate_csrf_token}
 
+    
+    @app.before_request
+    def check_maintenance_mode():
+        # Admin routes and stsic files must remain accessible 
+        if request.blueprint == "admin" or request.endpoint == "static":
+            return 
 
+        # Logged in user can access as normal
+        if session.get("user_id"):
+            return 
+
+        settings = get_all_settings()
+        maintenance = settings.get("maintenance_mode", "").strip().lower()
+
+        if maintenance == '1':
+            return render_template("maintenance.html"), 503
+        
     return app
 
 
