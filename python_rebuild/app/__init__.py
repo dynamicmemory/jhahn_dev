@@ -2,13 +2,14 @@ import os
 from flask import Flask, render_template, request, session
 from app.services.csrf import generate_csrf_token 
 from app.services.settings import get_all_settings
-
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 def create_app():
     """ Entry point function for the site """
     app = Flask(__name__, static_folder="../static")
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 
-    app.config["SECRET_KEY"] = "development_only_change_me"
+    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
     
     app.config["DATABASE"] = os.path.join(app.instance_path, "portfolio.db")
     os.makedirs(app.instance_path, exist_ok=True)
